@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Welcome — QuickNotes{% endblock %}
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3">
+  <h1>Welcome to the Notes</h1>
+  <p>Create an account and manage your notes privately.</p>
+  <a class="btn btn-primary" href="{{ url_for('register') }}">Get started</a>
+</div>
+{% endblock %}

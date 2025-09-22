@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>My Notes</h2>
+
+  <p><a class="btn btn-outline-primary" href="{{ url_for('create_note') }}">+ Create New Note</a></p>
+
+  {% if notes %}
+    <div class="list-group">
+      {% for note in notes %}
+        <a href="{{ url_for('view_note', note_id=note.id) }}" 
+           class="list-group-item list-group-item-action">
+          <div class="d-flex w-100 justify-content-between">
+            <h5 class="mb-1">{{ note.title }}</h5>
+            <small>{{ note.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+          </div>
+          <p class="mb-1">{{ note.body[:120] }}{% if note.body|length > 120 %}...{% endif %}</p>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-muted">You have no notes yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
